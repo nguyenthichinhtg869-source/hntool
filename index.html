@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HN TOOL CREATE ROBLOX CLONE 🚀</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; text-align: center; padding: 20px; margin: 0; }
+        .main-box { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: inline-block; width: 95%; max-width: 1100px; vertical-align: top; }
+        h1 { color: #007bff; font-size: 32px; margin-bottom: 20px; }
+        .controls { background: #f9f9f9; padding: 20px; border-radius: 15px; margin-bottom: 20px; border: 1px solid #ddd; }
+        input { padding: 12px; width: 180px; border: 2px solid #007bff; border-radius: 8px; font-size: 18px; text-align: center; }
+        button { padding: 12px 30px; background: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; font-weight: bold; transition: 0.3s; margin-left: 10px; }
+        button:hover { background: #0056b3; transform: scale(1.05); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; table-layout: fixed; }
+        th { background: #007bff; color: white; padding: 15px; font-size: 18px; }
+        td { border: 1px solid #ddd; padding: 12px; text-align: center; font-family: monospace; font-size: 15px; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        tr:hover { background: #eef; }
+        .list-area { margin-top: 30px; text-align: left; background: #333; color: #fff; padding: 15px; border-radius: 10px; font-family: monospace; white-space: pre-wrap; overflow-x: auto; }
+        .footer { margin-top: 20px; color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="main-box">
+        <h1>🚀 HN TOOL CREATE ROBLOX CLONE</h1>
+        <div class="controls">
+            <span style="font-size: 18px;">Số lượng acc muốn tạo: </span>
+            <input type="number" id="count" value="100">
+            <button onclick="generate()">GENERATE NOW</button>
+        </div>
+        <div id="table-container">
+            <table id="acc-table">
+                <thead>
+                    <tr><th>Username</th><th>Password</th><th>Birthday</th><th>Gender</th></tr>
+                </thead>
+                <tbody id="acc-body"></tbody>
+            </table>
+        </div>
+        <div class="list-area" id="list-output">Nhấn Generate để hiện danh sách Copy...</div>
+        <div class="footer">Định dạng lưu: <b>Username | Password | Birthday | Gender</b></div>
+    </div>
+    <script>
+        const WORDS = ["Shadow", "Dragon", "Epic", "Luna", "Storm", "Zen", "Hyper", "Neo", "Cool", "Fast", "Nova", "Astro", "Kira", "Zoro", "Luffy", "Ace", "Sabo", "Sengoku", "Kizaru", "Akainu"];
+        function generate() {
+            const count = document.getElementById('count').value;
+            const body = document.getElementById('acc-body');
+            const listOutput = document.getElementById('list-output');
+            body.innerHTML = ""; 
+            let fullList = "";
+            for (let i = 0; i < count; i++) {
+                const user = WORDS[Math.floor(Math.random() * WORDS.length)] + Math.floor(Math.random() * 9000 + 1000);
+                const pass = Math.random().toString(36).slice(-10);
+                const bday = `${Math.floor(Math.random() * 11 + 2000)}-${String(Math.floor(Math.random() * 12 + 1)).padStart(2, '0')}-${String(Math.floor(Math.random() * 28 + 1)).padStart(2, '0')}`;
+                const gender = Math.random() > 0.5 ? "Male" : "Female";
+                body.innerHTML += `<tr><td>${user}</td><td>${pass}</td><td>${bday}</td><td>${gender}</td></tr>`;
+                fullList += `${user}|${pass}|${bday}|${gender}\n`;
+            }
+            listOutput.innerText = fullList;
+        }
+    </script>
+</body>
+</html>
